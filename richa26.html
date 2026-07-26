@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Richa 💖</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 20%, #4a0f2b 0%, #240514 55%, #150210 100%);
+    font-family: 'Segoe UI', Verdana, Tahoma, sans-serif;
+  }
+
+  /* ---------- Floating hearts background ---------- */
+  #hearts-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -10%;
+    color: #ff4d7e;
+    opacity: 0.85;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 90, 130, 0.6));
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+      transform: translateY(-115vh) translateX(var(--drift, 40px)) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Layout ---------- */
+  .screen {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .hidden { display: none !important; }
+
+  .title {
+    color: #fff;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    font-weight: 900;
+    text-shadow: 0 0 12px #ff5c8a, 0 0 28px #ff2d6e, 0 0 46px #ff2d6e;
+    letter-spacing: 1px;
+    max-width: 900px;
+    animation: pulseGlow 1.8s ease-in-out infinite;
+    margin-bottom: 50px;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 12px #ff5c8a, 0 0 28px #ff2d6e, 0 0 46px #ff2d6e; transform: scale(1); }
+    50% { text-shadow: 0 0 20px #ff8fb0, 0 0 40px #ff2d6e, 0 0 60px #ff2d6e; transform: scale(1.03); }
+  }
+
+  .buttons {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+    font-weight: 800;
+    padding: clamp(12px, 4vw, 18px) clamp(26px, 8vw, 44px);
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #ff4d7e, #ff1f5e);
+    color: #fff;
+  }
+  #yesBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 26px rgba(255, 45, 110, 0.6);
+  }
+
+  #noBtn {
+    background: #2b2b2b;
+    color: #eee;
+    z-index: 50;
+  }
+
+  /* ---------- Yes screen ---------- */
+  .celebrate-text {
+    color: #fff;
+    font-size: clamp(1.6rem, 5.5vw, 3rem);
+    font-weight: 900;
+    text-shadow: 0 0 16px #ffd400, 0 0 32px #ff2d6e;
+    margin-bottom: 10px;
+    animation: pop 0.6s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  .dancer {
+    font-size: clamp(2.6rem, 12vw, 4.5rem);
+    margin: 10px 0 30px 0;
+    animation: dance 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes dance {
+    0%   { transform: translateY(0) rotate(-12deg); }
+    50%  { transform: translateY(-18px) rotate(0deg); }
+    100% { transform: translateY(0) rotate(12deg); }
+  }
+
+  .hint {
+    color: #ffd9e6;
+    font-size: 1rem;
+    margin-top: 14px;
+    opacity: 0.85;
+  }
+
+  /* ---------- Envelope ---------- */
+  .envelope-wrap {
+    position: relative;
+    width: min(260px, 78vw);
+    height: min(170px, 51vw);
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffdce8, #ffb6c9);
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  .envelope-body::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100%;
+    background:
+      linear-gradient(135deg, transparent 49.5%, #ffc4d6 50%),
+      linear-gradient(225deg, transparent 49.5%, #ffc4d6 50%);
+    background-size: 50% 100%;
+    background-position: left, right;
+    background-repeat: no-repeat;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 90px;
+    background: linear-gradient(135deg, #ff7fa3, #ff4d7e);
+    clip-path: polygon(0 0, 100% 0, 50% 85%);
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    z-index: 3;
+  }
+
+  .heart-seal {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    z-index: 4;
+    transition: opacity 0.3s ease;
+  }
+
+  .letter {
+    position: absolute;
+    left: 50%;
+    top: 15px;
+    transform: translate(-50%, 0);
+    width: min(230px, 72vw);
+    min-height: 150px;
+    background: #fffdf5;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    padding: 20px 14px;
+    z-index: 1;
+    opacity: 0;
+    transition: transform 0.7s ease, opacity 0.5s ease, top 0.7s ease;
+    font-weight: 700;
+    color: #b3184a;
+    font-size: clamp(0.85rem, 3.6vw, 1.05rem);
+    line-height: 1.55;
+  }
+
+  .envelope-wrap.open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+
+  .envelope-wrap.open .heart-seal {
+    opacity: 0;
+  }
+
+  .envelope-wrap.open .letter {
+    opacity: 1;
+    transform: translate(-50%, -108%);
+    z-index: 5;
+  }
+
+  .envelope-pulse {
+    animation: envPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes envPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* ---------- Confetti / graffiti ---------- */
+  #confetti-container, #graffiti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -10%;
+    font-size: 1.6rem;
+    animation-name: confettiFall;
+    animation-timing-function: ease-in;
+    animation-iteration-count: 1;
+    user-select: none;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+  }
+
+  .graffiti-item {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0;
+    animation: graffitiIn 0.6s ease forwards;
+    user-select: none;
+  }
+
+  @keyframes graffitiIn {
+    0% { opacity: 0; transform: scale(0) rotate(0deg); }
+    100% { opacity: 0.9; transform: scale(1) rotate(var(--rot, 15deg)); }
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+<div id="confetti-container"></div>
+<div id="graffiti-container"></div>
+
+<div class="screen" id="mainScreen">
+  <h1 class="title">RICHA, WILL YOU BE MY GIRLFRIEND?</h1>
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="yesScreen">
+  <h1 class="celebrate-text">I KNEW YOU LOVE ME</h1>
+  <div class="dancer">💃🕺💃</div>
+
+  <div class="envelope-wrap envelope-pulse" id="envelope">
+    <div class="letter" id="letter">
+      <p>My dearest Richa,<br><br>
+      I love you so much richuu &lt;33333<br><br>
+      Mujhe pta hai ye thoda shocking ho sakta hai, but it is what it is.<br><br>
+      Main soch raha tha ki ye baat aapko 1st August ko, Girlfriend's Day pe bataunga... par raha nahi gaya 🙈<br><br>
+      So yeahh, ILYSMM 💗</p>
+    </div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-body"></div>
+    <div class="heart-seal">💌</div>
+  </div>
+  <p class="hint" id="envHint">(tap the envelope to open it 💌)</p>
+</div>
+
+<script>
+  // ---------- Floating hearts ----------
+  const heartsBg = document.getElementById('hearts-bg');
+  const heartEmojis = ['❤️','💖','💗','💕','💓','💘'];
+
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    const size = 14 + Math.random() * 26;
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = size + 'px';
+    const duration = 6 + Math.random() * 7;
+    h.style.animationDuration = duration + 's';
+    h.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    heartsBg.appendChild(h);
+    setTimeout(() => h.remove(), duration * 1000 + 200);
+  }
+
+  for (let i = 0; i < 25; i++) {
+    setTimeout(spawnHeart, i * 200);
+  }
+  setInterval(spawnHeart, 350);
+
+  // ---------- NO button dodges ----------
+  const noBtn = document.getElementById('noBtn');
+  noBtn.style.position = 'fixed';
+
+  function placeNoInitially() {
+    const btnRect = noBtn.getBoundingClientRect();
+    const yesRect = document.getElementById('yesBtn').getBoundingClientRect();
+    noBtn.style.left = (yesRect.right + 40) + 'px';
+    noBtn.style.top = yesRect.top + 'px';
+  }
+
+  function moveNoAway() {
+    const rect = noBtn.getBoundingClientRect();
+    const maxX = window.innerWidth - rect.width - 10;
+    const maxY = window.innerHeight - rect.height - 10;
+    const newX = Math.max(10, Math.random() * maxX);
+    const newY = Math.max(10, Math.random() * maxY);
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  window.addEventListener('load', placeNoInitially);
+  noBtn.addEventListener('mouseenter', moveNoAway);
+  noBtn.addEventListener('mousemove', moveNoAway);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoAway(); }, { passive: false });
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNoAway(); });
+  noBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); moveNoAway(); });
+
+  // ---------- YES click ----------
+  const yesBtn = document.getElementById('yesBtn');
+  const mainScreen = document.getElementById('mainScreen');
+  const yesScreen = document.getElementById('yesScreen');
+  const confettiContainer = document.getElementById('confetti-container');
+  const graffitiContainer = document.getElementById('graffiti-container');
+
+  const confettiEmojis = ['🎉','💖','✨','🎊','💕','💗','🌸'];
+  const graffitiEmojis = ['💘','💖','✨','🎈','💗','🌈','💫','🎉','💓'];
+
+  function burstConfetti(count) {
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+      c.style.left = Math.random() * 100 + 'vw';
+      const duration = 2.5 + Math.random() * 2.5;
+      c.style.animationDuration = duration + 's';
+      c.style.fontSize = (14 + Math.random() * 18) + 'px';
+      confettiContainer.appendChild(c);
+      setTimeout(() => c.remove(), duration * 1000 + 200);
+    }
+  }
+
+  function paintGraffiti() {
+    for (let i = 0; i < 26; i++) {
+      const g = document.createElement('div');
+      g.className = 'graffiti-item';
+      g.textContent = graffitiEmojis[Math.floor(Math.random() * graffitiEmojis.length)];
+      g.style.left = Math.random() * 96 + 'vw';
+      g.style.top = Math.random() * 92 + 'vh';
+      g.style.fontSize = (18 + Math.random() * 26) + 'px';
+      g.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+      g.style.animationDelay = (Math.random() * 0.8) + 's';
+      graffitiContainer.appendChild(g);
+    }
+  }
+
+  yesBtn.addEventListener('click', () => {
+    mainScreen.classList.add('hidden');
+    yesScreen.classList.remove('hidden');
+    burstConfetti(60);
+    const confettiTimer = setInterval(() => burstConfetti(20), 500);
+    setTimeout(() => clearInterval(confettiTimer), 4000);
+    paintGraffiti();
+  });
+
+  // ---------- Envelope open ----------
+  const envelope = document.getElementById('envelope');
+  const envHint = document.getElementById('envHint');
+  let opened = false;
+
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    envelope.classList.remove('envelope-pulse');
+    envHint.textContent = '';
+    burstConfetti(30);
+  }
+
+  envelope.addEventListener('click', openEnvelope);
+  envelope.addEventListener('touchstart', (e) => { e.preventDefault(); openEnvelope(); }, { passive: false });
+</script>
+</body>
+</html>
